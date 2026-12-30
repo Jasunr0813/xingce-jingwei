@@ -1,0 +1,70 @@
+{
+  "schema": "xingce-jingwei.library/v1",
+  "name": "行测经纬",
+  "roman": "XINGCE ATLAS",
+  "tagline": "把零散的题，练成自己的经纬。",
+  "intro": "一套安静、专注的行测书桌。按章节练习，记录每一次作答、订正与思考。",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-30T13:12:40.719Z",
+  "defaults": {
+    "dailyGoal": 20
+  },
+  "banks": [
+    {
+      "id": "heima-yanyu-500",
+      "slug": "heima-yanyu",
+      "title": "黑马言语 500 题",
+      "shortTitle": "黑马言语",
+      "subtitle": "课堂刷题本",
+      "category": "言语理解与表达",
+      "description": "20 组课堂专题，从逻辑填空到中心理解，再到语句表达。热身与正式题分开练，适合跟课与复盘。",
+      "file": "data/banks/heima-yanyu.json",
+      "theme": {
+        "key": "pine",
+        "motif": "言",
+        "kicker": "VERBAL · 500",
+        "color": "#173f36",
+        "accent": "#d6a758"
+      },
+      "stats": {
+        "chapters": 20,
+        "warmup": 10,
+        "formal": 540,
+        "total": 550,
+        "single": 550,
+        "multi": 0,
+        "tf": 0,
+        "answered": 32,
+        "explanations": 0
+      }
+    },
+    {
+      "id": "shizheng-tiaoxian-2027",
+      "slug": "shizheng-tiaoxian",
+      "title": "时政是条线思维课",
+      "shortTitle": "时政一条线",
+      "subtitle": "课堂刷题本",
+      "category": "时政热点 · 理论思维",
+      "description": "沿七章专题梳理时政表达：言语理解、绝对选项、同构思维、并列结构、A 与 -A。336 道正式题配有讲义参考答案。",
+      "file": "data/banks/shizheng-tiaoxian.json",
+      "theme": {
+        "key": "cinnabar",
+        "motif": "时",
+        "kicker": "CURRENT AFFAIRS · 2027",
+        "color": "#7f342b",
+        "accent": "#e2b66c"
+      },
+      "stats": {
+        "chapters": 7,
+        "warmup": 1,
+        "formal": 336,
+        "total": 337,
+        "single": 325,
+        "multi": 4,
+        "tf": 8,
+        "answered": 336,
+        "explanations": 0
+      }
+    }
+  ]
+}

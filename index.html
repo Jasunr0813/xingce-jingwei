@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-font="comfortable" data-qfont="serif">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3efe5" />
+    <meta name="description" content="行测经纬：安静、专注的行测刷题工作台。黑马言语 500 题与时政是条线思维课，作答、笔记、收藏与参考答案分别归档。" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>行测经纬 · 行测练习工作台</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./assets/css/app.css" />
+    <script>
+      // 在首帧前应用外观偏好，避免浅色/深色闪烁。只读取本机的界面偏好，不读取学习内容。
+      (function () {
+        try {
+          var raw = localStorage.getItem('xingce-jingwei/records-v1');
+          var s = raw ? JSON.parse(raw).settings || {} : {};
+          var root = document.documentElement;
+          var theme = ['auto', 'light', 'dark'].indexOf(s.theme) >= 0 ? s.theme : 'auto';
+          var dark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.dataset.themePref = theme;
+          if (['compact', 'comfortable', 'large'].indexOf(s.fontScale) >= 0) root.dataset.font = s.fontScale;
+          if (['serif', 'sans'].indexOf(s.questionFont) >= 0) root.dataset.qfont = s.questionFont;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div id="app">
+      <div class="boot-screen" role="status" aria-live="polite">
+        <div class="boot-seal">行</div>
+        <p class="boot-brand">行测经纬</p>
+        <p class="boot-sub">正在展开今天的书桌…</p>
+        <span class="boot-line" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+    <div id="modal-root"></div>
+    <noscript>
+      <div class="noscript">行测经纬需要启用 JavaScript 才能刷题与保存记录，请在浏览器设置中允许后重新打开。</div>
+    </noscript>
+    <script type="module" src="./assets/js/main.js"></script>
+  </body>
+</html>

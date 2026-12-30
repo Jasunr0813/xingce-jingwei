@@ -1,0 +1,16 @@
+{
+  "name": "xingce-jingwei",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "行测经纬：单机优先的行测练习工作台，静态网站 + 本地自动存档。",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "test:e2e": "node tests/e2e.mjs",
+    "icons": "python scripts/build-icons.py"
+  }
+}

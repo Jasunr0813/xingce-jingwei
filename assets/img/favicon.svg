@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="行测经纬">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.65" y2="1">
+      <stop offset="0" stop-color="#d0a65c"/>
+      <stop offset="1" stop-color="#94632a"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="18" width="476" height="476" rx="116" fill="url(#gold)"/>
+  <rect x="44" y="44" width="424" height="424" rx="94" fill="none" stroke="#ffefca" stroke-opacity=".3" stroke-width="5"/>
+  <text x="256" y="356" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif" font-size="290" font-weight="700" fill="#fff7e4">行</text>
+</svg>

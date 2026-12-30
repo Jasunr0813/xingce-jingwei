@@ -1,0 +1,35 @@
+{
+  "schema": "xingce-jingwei.records/v1",
+  "app": "xingce-jingwei",
+  "revision": 0,
+  "createdAt": 1798636360723,
+  "updatedAt": 1798636360723,
+  "savedAt": 1798636360723,
+  "settings": {
+    "theme": "auto",
+    "fontScale": "comfortable",
+    "questionFont": "serif",
+    "dailyGoal": 20,
+    "noticeDismissed": false
+  },
+  "session": {
+    "lastLocation": "#/solve/heima-yanyu-500?set=group:g01:formal&q=g01-f22",
+    "lastSubjectId": "heima-yanyu-500"
+  },
+  "subjects": {
+    "heima-yanyu-500": {
+      "attempts": {},
+      "notes": {},
+      "bookmarks": {},
+      "answerOverrides": {},
+      "answerAudit": []
+    },
+    "shizheng-tiaoxian-2027": {
+      "attempts": {},
+      "notes": {},
+      "bookmarks": {},
+      "answerOverrides": {},
+      "answerAudit": []
+    }
+  }
+}
