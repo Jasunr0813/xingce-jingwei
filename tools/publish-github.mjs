@@ -24,7 +24,7 @@ const branch = 'main';
 
 const TOP_LEVEL = [
   'index.html', 'manifest.webmanifest', 'sw.js', 'server.js', 'package.json',
-  '.gitignore', 'README.md', '启动行测经纬.cmd',
+  '.gitignore', '.gitattributes', 'README.md', '启动行测经纬.cmd',
 ];
 const DIRECTORY_WHITELIST = {
   assets: /\.(?:css|js|svg|png|ico|woff2?|json)$/i,
@@ -33,7 +33,7 @@ const DIRECTORY_WHITELIST = {
   docs: /\.(?:md|png|jpe?g|webp)$/i,
 };
 const INDIVIDUAL_FILES = [
-  'tools/migrate-legacy.mjs', 'tools/publish-github.mjs',
+  'tools/migrate-legacy.mjs', 'tools/publish-github.mjs', 'tools/check-launcher.mjs',
   'tests/cdp.mjs', 'tests/e2e.mjs', 'tests/capture.mjs',
   'tests/fixtures/initial-record.json',
 ];
@@ -79,6 +79,16 @@ async function main() {
     }
   }
   if (missing.length) throw new Error(`白名单文件缺失：${missing.join(', ')}`);
+  // Windows cmd.exe 对 UTF-8 批处理的 LF-only 文件会错误切行；发布前直接拦住。
+  const launcher = contents.find((item) => item.rel === '启动行测经纬.cmd');
+  if (launcher) {
+    const raw = launcher.buffer;
+    const crlf = (raw.toString('latin1').match(/\r\n/g) || []).length;
+    const lf = (raw.toString('latin1').match(/\n/g) || []).length;
+    if (!crlf || crlf !== lf || (raw[0] === 0xEF && raw[1] === 0xBB && raw[2] === 0xBF)) {
+      throw new Error('启动行测经纬.cmd 必须使用 UTF-8（无 BOM）且全部为 CRLF；请先运行 node tools/check-launcher.mjs --fix。');
+    }
+  }
   const totalBytes = contents.reduce((sum, item) => sum + item.buffer.length, 0);
   console.log(`发布目标：${owner}/${repo} @ ${branch}`);
   console.log(`白名单 ${contents.length} 个文件，${(totalBytes / 1024 / 1024).toFixed(2)} MB（不含私人记录）`);
