@@ -1,5 +1,5 @@
 /* 行测经纬 · 离线外壳（仅在 HTTPS 或 localhost 注册） */
-const CACHE = 'xingce-jingwei-shell-v2';
+const CACHE = 'xingce-jingwei-shell-v3';
 const SHELL = [
   './',
   './index.html',

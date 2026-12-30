@@ -11,6 +11,7 @@
     "start": "node server.js --open",
     "serve": "node server.js",
     "test:e2e": "node tests/e2e.mjs",
+    "publish:github": "node tools/publish-github.mjs",
     "icons": "python scripts/build-icons.py"
   }
 }

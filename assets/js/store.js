@@ -51,7 +51,11 @@ export class RecordStore {
     let rawInitial = null;
     let loadWarning = '';
     const proto = location.protocol;
-    if (proto === 'http:' || proto === 'https:') {
+    // 只有本机地址才探测电脑工作台 API；GitHub Pages 等静态托管直接使用浏览器存储，
+    // 避免在公开站点留下必然 404 的 api/health 控制台报错。
+    const host = location.hostname.toLowerCase();
+    const isLocalWorktable = host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]' || host.endsWith('.localhost');
+    if ((proto === 'http:' || proto === 'https:') && isLocalWorktable) {
       try {
         const health = await fetchWithTimeout('api/health', { headers: { Accept: 'application/json' } }, 1400);
         if (health.ok) {

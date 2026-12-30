@@ -92,3 +92,15 @@ node tests\e2e.mjs
 验收覆盖桌面、平板、手机三种视口，以及草稿、提交、键盘、收藏、笔记、标答核对与恢复、重做、整组完成、复盘、搜索、统计、设置、导出、合并导入和磁盘写入。详细结果见 [验收记录](docs/验收记录.md)。
 
 界面使用系统中宋/宋体与无衬线字体栈，不下载第三方网页字体，离线打开也不会因字体服务不可用而变慢或泄露访问记录。
+
+### 以后更新线上版
+
+网站自带的 `tools/publish-github.mjs` 通过 GitHub 官方 Git Data API 发布白名单快照，不需要安装 git，也不会把个人记录带上去。维护者只需安装并登录 [GitHub CLI](https://cli.github.com/)：
+
+```powershell
+gh auth login
+node tools\publish-github.mjs --dry-run   # 先看本次将公开的文件
+node tools\publish-github.mjs             # 提交到 main，GitHub Pages 自动重建
+```
+
+若 `gh` 不在 PATH，可将环境变量 `GH_CLI` 指向它的可执行文件。更新流程详见 [扩充题库与设计](docs/扩充题库与设计.md)。
